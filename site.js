@@ -6,18 +6,35 @@
       title: 'Everyday objects',
       photos: [
         ['tennis', 'Tennis ball'],
-        ['book', 'Book'],
-        ['block', 'Wooden block'],
-        ['tape', 'Packing tape']
+        ['book', 'Hardcover book'],
+        ['cube', 'Wooden block'],
+        ['tape', 'Adhesive tape'],
+        ['ball', 'Foam sphere'],
+        ['card', 'Flat card']
       ]
     },
     {
       title: 'Tools and containers',
+      poster: 'hammer',
       photos: [
-        ['bottle', 'Water bottle'],
-        ['drill', 'Power drill'],
         ['hammer', 'Claw hammer'],
-        ['bowl', 'Bowl']
+        ['drill', 'Power drill'],
+        ['bottle', 'Water bottle'],
+        ['can', 'Aerosol can'],
+        ['bowl', 'Ceramic bowl'],
+        ['rack', 'Wooden stand']
+      ]
+    },
+    {
+      title: 'Bottle cap unscrewing',
+      poster: 'cap-6',
+      photos: [
+        ['cap-1', 'Initial grasp on bottle cap'],
+        ['cap-2', 'Fingertip rotation stroke'],
+        ['cap-3', 'Release and reposition'],
+        ['cap-4', 'Continued unscrewing cycle'],
+        ['cap-6', 'Cap loosened from threads'],
+        ['cap-7', 'Cap removed from bottle']
       ]
     }
   ];
@@ -40,10 +57,15 @@
   const posterPath = entry => /^(?:images|videos)\/[a-z0-9][a-z0-9_.-]*\.(webp|png|jpe?g)$/i.test(entry.poster)
     ? entry.poster : '';
 
+  function syncGridCount() {
+    const visible = Array.from(media.children).filter(card => !card.hidden).length;
+    media.dataset.count = String(visible);
+  }
+
   function cardFor(entry) {
     const isPhoto = Boolean(entry.photos);
     const card = get('#card').content.firstElementChild.cloneNode(true);
-    const poster = isPhoto ? photoPath(entry.photos[0][0]) : posterPath(entry);
+    const poster = isPhoto ? photoPath(entry.poster || entry.photos[0][0]) : posterPath(entry);
     card.dataset.type = isPhoto ? 'photo' : 'video';
     card.querySelector('use').setAttribute('href', isPhoto ? '#photos' : '#play');
     card.querySelector('.card-title').textContent = entry.title;
@@ -75,8 +97,8 @@
     currentIndex = (index + items.length) % items.length;
     const [key, name] = items[currentIndex];
     photo.src = photoPath(key);
-    photo.alt = `ShockDex holding a ${name.toLowerCase()}.`;
-    caption.textContent = `${currentIndex + 1} / ${items.length}　${name}`;
+    photo.alt = `ShockDex experiment: ${name.toLowerCase()}.`;
+    caption.textContent = `${currentIndex + 1} / ${items.length}  ·  ${name}`;
     Array.from(thumbnails.children).forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === currentIndex));
     });
@@ -124,10 +146,10 @@
     if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
     if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
   });
-  let startX;
+  let startX = null;
   photo.addEventListener('touchstart', e => {
     startX = e.touches.length === 1 ? e.touches[0].clientX : null;
-  }, {passive: true});
+  }, { passive: true });
   photo.addEventListener('touchend', e => {
     if (startX === null) return;
     const distance = e.changedTouches[0].clientX - startX;
@@ -152,6 +174,7 @@
   });
 
   [...videos, ...albums].forEach(cardFor);
+  syncGridCount();
   if (videos.length) {
     watch.hidden = false;
     watch.querySelector('span').textContent = videos[0].montage ? 'Play photo reel' : 'Watch video';
@@ -163,6 +186,7 @@
       const type = selected.dataset.filter;
       for (const button of filters.children) button.setAttribute('aria-pressed', String(selected === button));
       for (const card of media.children) card.hidden = type !== 'all' && card.dataset.type !== type;
+      syncGridCount();
     });
   }
 
