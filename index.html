@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motion demo · Robotics</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f7f8f6; color: #152a32; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(94%, 980px); margin: clamp(24px, 6vh, 72px) auto; }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    header { border-bottom: 1px solid #cad4d2; padding-bottom: 14px; }
+    header, span { color: #356067; font: 600 13px/1.5 ui-monospace, monospace; letter-spacing: .1em; }
+    b { display: flex; align-items: center; gap: 10px; }
+    h1 { margin: 24px 0; font-size: clamp(32px, 5vw, 54px); line-height: 1.1; letter-spacing: -.045em; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #10212c; }
+    footer { margin: 16px 2px; font-size: 14px; }
+    a { color: #126057; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <b><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <path d="M3 5v10l5 5M23 5v10l-5 5M3 9h20M13 9V2" stroke="#13695f" stroke-width="3"/>
+        <circle cx="13" cy="20" r="4" fill="#e37539"/>
+      </svg> ROBOTICS</b>
+      VIDEO 01
+    </header>
+    <h1>Motion demo</h1>
+    <video src="./demo.mp4" aria-label="Motion demo" autoplay muted playsinline loop controls></video>
+    <footer><span>MP4</span><a href="./demo.mp4">Open video directly ↗</a></footer>
+  </main>
+</body>
+</html>
