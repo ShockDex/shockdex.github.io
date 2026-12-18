@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noimageindex, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Selected experiments with ShockDex, a robotic gripper for grasping and dexterous manipulation.">
+  <title>ShockDex — Robotic Grasping and Manipulation</title>
+  <link rel="icon" type="image/svg+xml" href="images/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="videos/demos.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="photos" viewBox="0 0 24 24"><rect x="6" y="3" width="15" height="15" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M6 15l4-4 3 3 3.5-3.5L21 15"/><circle cx="11" cy="7.5" r=".8"/></symbol>
+  </svg>
+  <a class="skip" href="#experiments">Skip to experiments</a>
+  <header class="topbar">
+    <div class="wrap header-row">
+      <a class="brand" href="#overview" aria-label="ShockDex home">
+        <img src="images/mark.svg" width="33" height="33" alt="">ShockDex
+      </a>
+      <nav aria-label="Main">
+        <a href="#overview">Overview</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <h1 id="title">ShockDex</h1>
+          <p class="subtitle">A shock-resistant robotic gripper for dexterous manipulation</p>
+          <p class="intro">The same gripper can hold a bouquet of roses, grasp a power drill, and unscrew a bottle cap.</p>
+          <div class="actions">
+            <button type="button" id="watch" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+              <span>Play photo reel</span>
+            </button>
+            <a href="#experiments" aria-label="Explore experiments"><span><span class="explore">Explore </span>experiments</span> <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <img class="hero-image" src="images/roses.webp" width="672" height="528" fetchpriority="high"
+             alt="ShockDex holding a bouquet of red roses. The gripper is shown in silhouette.">
+      </div>
+    </section>
+
+    <section id="experiments" class="wrap section" aria-labelledby="experiments-title">
+      <div class="section-head">
+        <h2 id="experiments-title">Experiments</h2>
+        <div class="filters" role="group" aria-label="Filter experiments" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="video" aria-pressed="false">Videos</button>
+          <button type="button" data-filter="photo" aria-pressed="false">Photos</button>
+        </div>
+      </div>
+      <div id="media" class="media"></div>
+      <noscript>
+        <p>Selected grasping photographs</p>
+        <div class="media">
+          <img src="images/drill.webp" alt="Power drill">
+          <img src="images/tennis.webp" alt="Tennis ball">
+          <img src="images/bowl.webp" alt="Bowl">
+        </div>
+      </noscript>
+    </section>
+
+    <section id="about" class="wrap section about" aria-labelledby="about-title">
+      <h2 id="about-title">About the project</h2>
+      <div>
+        <p>A gripper reaching for an object can strike the table before it closes. We study how a gripper can withstand unexpected contact while retaining the fine control needed to manipulate objects in hand.</p>
+        <p class="note">These selected views focus on the objects being handled. Some hardware details have been obscured.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 ShockDex. All rights reserved.</span>
+      <a href="#overview">Back to top <svg class="icon up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <template id="card">
+    <button class="card" type="button" aria-haspopup="dialog">
+      <span class="poster">
+        <span class="media-icon"><svg class="icon" aria-hidden="true"><use/></svg></span>
+      </span>
+      <span class="card-title"></span>
+      <span class="card-meta"></span>
+    </button>
+  </template>
+
+  <dialog id="viewer" aria-labelledby="media-title">
+    <header class="viewer-head">
+      <h2 id="media-title"></h2>
+      <button type="button" class="round close" aria-label="Close viewer" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
+      </button>
+    </header>
+    <div class="stage">
+      <video controls playsinline preload="none" hidden></video>
+      <img alt="" hidden>
+    </div>
+    <div class="viewer-info">
+      <p class="caption" aria-live="polite" aria-atomic="true"></p>
+      <div class="arrows">
+        <button class="round prev" type="button" aria-label="Previous photo"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="round next" type="button" aria-label="Next photo"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="thumbnails" role="group" aria-label="Select photo"></div>
+  </dialog>
+</body>
+</html>
